@@ -7,6 +7,6 @@
 - `schedule.html` スケジュール・クラス紹介（ジャンル＆対象絞り込み・クラス詳細モーダル・週間時間割・講師紹介）
 - `trial.html` 体験・問い合わせ（体験の流れ・静的デモ申込フォーム・FAQ アコーディオン）
 - CSS は 4層設計（`css/tokens.css` / `base.css` / `components.css` / `pages.css`）、JavaScript は `js/main.js`（Vanilla ES6+）
-- 開いた瞬間のヒーロー演出・スクロール連動の表示演出（`IntersectionObserver` + スタガー + スクロール進捗バー）を実装し、`prefers-reduced-motion` に配慮
+- 開いた瞬間のヒーロー演出・ビートに弾む見出し＆音符／キラキラ装飾・動くイコライザー波形・体験ボタンのパルス＆光沢スイープ・スクロール連動のポップ登場＆回転／バウンス装飾（`IntersectionObserver` + rAF）を実装し、`prefers-reduced-motion: reduce` 時は激しい動き・連続アニメーションを停止
 - ビジュアルはすべて自作 SVG（`assets/svg/` 全16点）。写真素材・AI生成画像は不使用
 - 掲載している店名・住所・電話番号・地図・人物（講師名）・スケジュール等はすべてポートフォリオ用の架空情報です
