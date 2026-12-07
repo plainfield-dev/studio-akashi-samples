@@ -10,6 +10,7 @@
 | 01 | 飲食 | [`food/`](./food/) | **第1弾 実装完了** | 架空店舗「炭火と旬菜 宵凪（YOINAGI）」（現代和食・炭火小料理ビストロ）。3ページ構成（`index.html` / `menu.html` / `reserve.html`） |
 | 02 | 美容院 | [`hair/`](./hair/) | **第2弾 実装完了** | 架空店舗「HAIR & HEAD SPA 梢（KOZUE）」（ミニマルモード・北欧ナチュラル基調）。3ページ構成（`index.html` / `menu.html` / `reserve.html`）。スタイル絞り込み・詳細モーダル・スタイリスト指名予約導線を搭載 |
 | 03 | ネイル | [`nail/`](./nail/) | **第3弾 実装完了** | 架空店舗「ネイルアトリエ 花影（HANAKAGE）」。4ページ構成（`index.html` / `menu.html` / `gallery.html` / `reserve.html`）。ブラッシュ×モーヴ×シャンパンゴールドの上品なデザイン |
+| 07 | 幼稚園・保育園 | [`kindergarten/`](./kindergarten/) | **第7弾 実装完了** | 架空園「つむぎ坂どんぐり園」。4ページ構成（`index.html` / `about.html` / `admission.html` / `visit.html`）。明るく優しい配色と丸ゴシック、自作SVGイラスト、穏やかなスクロール演出 |
 
 ## 技術構成
 
