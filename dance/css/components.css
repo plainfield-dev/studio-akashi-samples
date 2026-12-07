@@ -1377,3 +1377,369 @@ textarea.form-control {
   }
 }
 
+
+/* ==========================================================================
+   Stage Layer v3 — K-POP stage lights, dancer silhouettes & beat-synced bounce
+   (transform / opacity only; all loops are multiples of --beat)
+   ========================================================================== */
+.stage-lights,
+.stage-dancers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.stage-lights i {
+  position: absolute;
+  top: -8%;
+  left: var(--x, 10%);
+  width: min(46vw, 520px);
+  height: 125%;
+  margin-left: -23vw;
+  transform-origin: 50% 0;
+  background: linear-gradient(180deg, var(--c, rgba(240, 180, 67, 0.62)) 0%, rgba(240, 180, 67, 0) 82%);
+  clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%);
+  opacity: 0.55;
+  transform: rotate(var(--r, 0deg));
+  animation: beamSwing calc(var(--beat) * 8) ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.stage-lights i:nth-child(1) {
+  --x: 8%;
+  --r: -18deg;
+  --c: rgba(217, 70, 53, 0.7);
+}
+
+.stage-lights i:nth-child(2) {
+  --x: 36%;
+  --r: 8deg;
+  --c: rgba(240, 180, 67, 0.55);
+  animation-duration: calc(var(--beat) * 6);
+  animation-direction: alternate-reverse;
+}
+
+.stage-lights i:nth-child(3) {
+  --x: 66%;
+  --r: -8deg;
+  --c: rgba(110, 196, 204, 0.55);
+  animation-duration: calc(var(--beat) * 10);
+}
+
+.stage-lights i:nth-child(4) {
+  --x: 94%;
+  --r: 18deg;
+  --c: rgba(217, 70, 53, 0.65);
+  animation-direction: alternate-reverse;
+}
+
+@keyframes beamSwing {
+  from {
+    transform: rotate(calc(var(--r, 0deg) - 20deg));
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  to {
+    transform: rotate(calc(var(--r, 0deg) + 20deg));
+    opacity: 0.5;
+  }
+}
+
+.stage-sweep {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 38%;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.2) 50%, transparent 100%);
+  transform: translate3d(-120%, 0, 0) skewX(-20deg);
+  animation: stageSweep calc(var(--beat) * 12) cubic-bezier(0.6, 0, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes stageSweep {
+  0%,
+  35% {
+    transform: translate3d(-120%, 0, 0) skewX(-20deg);
+  }
+  75%,
+  100% {
+    transform: translate3d(360%, 0, 0) skewX(-20deg);
+  }
+}
+
+.stage-follow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 360px;
+  height: 360px;
+  margin: -180px 0 0 -180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 244, 214, 0.34), rgba(255, 244, 214, 0) 68%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.stage-follow.is-on {
+  opacity: 1;
+}
+
+.stage-ghost {
+  position: absolute;
+  left: -2%;
+  bottom: -4%;
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 22vw, 17rem);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(247, 248, 250, 0.16);
+  animation: ghostDrift calc(var(--beat) * 24) ease-in-out infinite alternate;
+  user-select: none;
+}
+
+@keyframes ghostDrift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(8%, 0, 0);
+  }
+}
+
+/* Dancer silhouettes: two poses flip on the beat while the body bounces */
+.dancer {
+  position: absolute;
+  bottom: 2%;
+  width: clamp(72px, 10vw, 140px);
+  aspect-ratio: 2 / 3;
+  transform-origin: 50% 100%;
+  animation: dancerBounce calc(var(--beat) * 2) var(--ease-bounce) infinite;
+  filter: drop-shadow(0 0 18px rgba(240, 180, 67, 0.45));
+}
+
+.dancer--l {
+  left: 1.5%;
+}
+
+.dancer--r {
+  right: 1.5%;
+  transform: scaleX(-1);
+  animation-name: dancerBounceR;
+  animation-delay: calc(var(--beat) * -1);
+}
+
+.dancer img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.dancer .pose-b {
+  opacity: 0;
+  animation: poseFlipB calc(var(--beat) * 4) steps(1, end) infinite;
+}
+
+.dancer .pose-a {
+  animation: poseFlipA calc(var(--beat) * 4) steps(1, end) infinite;
+}
+
+.dancer--r .pose-a,
+.dancer--r .pose-b {
+  animation-delay: calc(var(--beat) * -2);
+}
+
+@keyframes poseFlipA {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes poseFlipB {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes dancerBounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1.06, 0.92) rotate(-3deg);
+  }
+  22% {
+    transform: translateY(-34px) scale(0.95, 1.08) rotate(4deg);
+  }
+  45% {
+    transform: translateY(0) scale(1.05, 0.93) rotate(-2deg);
+  }
+  70% {
+    transform: translateY(-18px) scale(0.98, 1.04) rotate(3deg);
+  }
+}
+
+@keyframes dancerBounceR {
+  0%,
+  100% {
+    transform: scaleX(-1) translateY(0) scale(1.06, 0.92) rotate(-3deg);
+  }
+  22% {
+    transform: scaleX(-1) translateY(-34px) scale(0.95, 1.08) rotate(4deg);
+  }
+  45% {
+    transform: scaleX(-1) translateY(0) scale(1.05, 0.93) rotate(-2deg);
+  }
+  70% {
+    transform: scaleX(-1) translateY(-18px) scale(0.98, 1.04) rotate(3deg);
+  }
+}
+
+/* Beat bounce on brand / badges / metrics / CTA */
+@keyframes beatPop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  14% {
+    transform: translateY(-7px) scale(1.12);
+  }
+  34% {
+    transform: translateY(0) scale(0.97);
+  }
+}
+
+.brand-mark {
+  animation: beatPop calc(var(--beat) * 2) var(--ease-bounce) infinite;
+}
+
+.eq-bars span {
+  animation-duration: calc(var(--beat) * 1.5);
+}
+
+.btn-primary {
+  animation: btnBeat calc(var(--beat) * 2) var(--ease-bounce) infinite;
+}
+
+.btn-primary:hover {
+  animation-play-state: paused;
+}
+
+@keyframes btnBeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.07);
+  }
+  34% {
+    transform: scale(0.98);
+  }
+}
+
+.cta-pulse-wrap::before {
+  inset: -4px;
+  border-width: 3px;
+  animation: ctaPulseBig calc(var(--beat) * 2) cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
+.cta-pulse-wrap::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 2px solid var(--accent-amber);
+  opacity: 0;
+  pointer-events: none;
+  animation: ctaPulseBig calc(var(--beat) * 2) cubic-bezier(0.2, 0.7, 0.3, 1) calc(var(--beat) * 0.6) infinite;
+}
+
+@keyframes ctaPulseBig {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.4, 1.9);
+    opacity: 0;
+  }
+}
+
+/* Tilted cards (independent `rotate` property, so reveal transforms stay intact) */
+.genre-card,
+.age-card,
+.instructor-card,
+.class-card,
+.day-card,
+.pillar {
+  rotate: -0.7deg;
+  transition: rotate 0.35s var(--ease-pop);
+}
+
+.genre-card:nth-child(even),
+.age-card:nth-child(even),
+.instructor-card:nth-child(even),
+.class-card:nth-child(even),
+.day-card:nth-child(even),
+.pillar:nth-child(even) {
+  rotate: 0.7deg;
+}
+
+.genre-card:hover,
+.age-card:hover,
+.instructor-card:hover,
+.class-card:hover,
+.day-card:hover,
+.pillar:hover {
+  rotate: 0deg;
+}
+
+/* Bold slanted headings */
+.section-title {
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.03em;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 6px;
+  margin-top: 12px;
+  background: linear-gradient(90deg, var(--accent-coral), var(--accent-amber));
+  transform: skewX(-30deg);
+}
+
+.u-center .section-title::after {
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .genre-card,
+  .age-card,
+  .instructor-card,
+  .class-card,
+  .day-card,
+  .pillar {
+    rotate: 0deg;
+  }
+
+  .cta-pulse-wrap::after {
+    display: none !important;
+  }
+}

@@ -392,6 +392,111 @@ dd {
   }
 }
 
+/* ==========================================================================
+   Stage Motion v3 — Sharp clip-path wipes + diagonal slides (stagger via --stagger)
+   ========================================================================== */
+:root {
+  --beat: 0.6s; /* 100 BPM: every beat-synced loop is a multiple of this */
+  --cut: clamp(22px, 4.2vw, 64px);
+}
+
+.js-ready .hero-line {
+  opacity: 0;
+  transform: translate3d(-70px, 0, 0) skewX(-20deg);
+  clip-path: inset(0 99% 0 0);
+  transition:
+    transform 0.75s var(--ease-snap),
+    clip-path 0.7s var(--ease-snap),
+    opacity 0.3s ease;
+  transition-delay: calc(var(--hero-order, 0) * 120ms + 60ms);
+}
+
+.js-ready.is-loaded .hero-line {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) skewX(-6deg);
+  clip-path: inset(-10px -40px -10px -40px);
+}
+
+.js-ready .hero-anim {
+  opacity: 0;
+  transform: translate3d(-56px, 34px, 0) skewX(-8deg);
+  clip-path: inset(0 99% 0 0);
+  transition:
+    transform 0.75s var(--ease-snap),
+    clip-path 0.65s var(--ease-snap),
+    opacity 0.3s ease;
+  transition-delay: calc(var(--hero-order, 0) * 100ms + 80ms);
+}
+
+.js-ready.is-loaded .hero-anim {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(-40px);
+}
+
+.js-ready .hero-visual-anim {
+  opacity: 0;
+  transform: translate3d(90px, 0, 0) skewX(-6deg);
+  clip-path: inset(0 0 0 99%);
+  transition:
+    transform 0.95s var(--ease-snap) 0.35s,
+    clip-path 0.9s var(--ease-snap) 0.35s,
+    opacity 0.3s ease 0.35s;
+}
+
+.js-ready.is-loaded .hero-visual-anim {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(-60px);
+}
+
+.js-ready .reveal,
+.js-ready .reveal-left,
+.js-ready .reveal-right,
+.js-ready .reveal-scale,
+.js-ready .reveal-pop {
+  opacity: 0;
+  clip-path: inset(0 99% 0 0);
+  transition:
+    opacity 0.35s ease,
+    transform 0.8s var(--ease-pop),
+    clip-path 0.7s var(--ease-snap);
+  transition-delay: calc(var(--stagger, 0) * 80ms);
+}
+
+.js-ready .reveal {
+  transform: translate3d(-48px, 44px, 0) skewX(-7deg);
+}
+
+.js-ready .reveal-pop {
+  transform: translate3d(0, 64px, 0) scale(0.8) rotate(-4deg);
+  clip-path: inset(99% 0 0 0);
+}
+
+.js-ready .reveal-left {
+  transform: translate3d(-90px, 28px, 0) skewX(-8deg);
+}
+
+.js-ready .reveal-right {
+  transform: translate3d(90px, -28px, 0) skewX(8deg);
+  clip-path: inset(0 0 0 99%);
+}
+
+.js-ready .reveal-scale {
+  transform: translate3d(0, 52px, 0) scale(0.8) skewY(3deg);
+  clip-path: inset(0 49.5% 0 49.5%);
+}
+
+.js-ready .reveal.is-visible,
+.js-ready .reveal-pop.is-visible,
+.js-ready .reveal-left.is-visible,
+.js-ready .reveal-right.is-visible,
+.js-ready .reveal-scale.is-visible {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(-48px);
+}
+
 /* Reduced Motion Accessibility — stops vigorous & continuous motion cleanly */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -417,6 +522,7 @@ dd {
   .js-ready .reveal-scale {
     opacity: 1 !important;
     transform: none !important;
+    clip-path: none !important;
   }
 
   .js-ready .section-eyebrow::before {
@@ -432,5 +538,28 @@ dd {
 
   [data-scroll-dance] {
     transform: none !important;
+  }
+
+  /* Stage layer: stop every continuous loop and large motion */
+  .stage-lights i,
+  .stage-sweep,
+  .stage-ghost,
+  .dancer,
+  .dancer img,
+  .ribbon-track,
+  .ribbon-item::after,
+  .brand-mark,
+  .hero-visual,
+  .hero-float-card,
+  .hero-accent,
+  .hero-metric-num,
+  .eq-bars span,
+  .btn-primary,
+  .cta-pulse-wrap::before {
+    animation: none !important;
+  }
+
+  .stage-follow {
+    display: none !important;
   }
 }

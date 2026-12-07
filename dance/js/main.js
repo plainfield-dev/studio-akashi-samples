@@ -100,6 +100,74 @@
   updateScrollEffects();
 
   /* ------------------------------------------------------------------------
+     2b. Stage Extras — Ticker acceleration on scroll & hero spotlight follow
+     ------------------------------------------------------------------------ */
+  if (!prefersReduced) {
+    const tickerAnims = Array.from(document.querySelectorAll(".ribbon-track"))
+      .map((el) => (el.getAnimations ? el.getAnimations()[0] : null))
+      .filter(Boolean);
+
+    if (tickerAnims.length > 0) {
+      let lastY = window.scrollY;
+      let rate = 1;
+      let boost = 0;
+      let looping = false;
+
+      const tick = () => {
+        boost *= 0.92;
+        rate += ((1 + boost) - rate) * 0.18;
+        tickerAnims.forEach((a) => {
+          a.playbackRate = rate;
+        });
+        if (rate > 1.02 || boost > 0.05) {
+          requestAnimationFrame(tick);
+        } else {
+          looping = false;
+          tickerAnims.forEach((a) => {
+            a.playbackRate = 1;
+          });
+        }
+      };
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          const y = window.scrollY;
+          boost = Math.min(9, Math.max(boost, Math.abs(y - lastY) * 0.4));
+          lastY = y;
+          if (!looping) {
+            looping = true;
+            requestAnimationFrame(tick);
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    const stageHero = document.querySelector(".hero, .page-hero");
+    const follow = stageHero ? stageHero.querySelector(".stage-follow") : null;
+    if (follow) {
+      let fx = 0;
+      let fy = 0;
+      let followTick = false;
+      stageHero.addEventListener("pointermove", (event) => {
+        const rect = stageHero.getBoundingClientRect();
+        fx = event.clientX - rect.left;
+        fy = event.clientY - rect.top;
+        follow.classList.add("is-on");
+        if (!followTick) {
+          followTick = true;
+          requestAnimationFrame(() => {
+            followTick = false;
+            follow.style.transform = `translate3d(${fx.toFixed(0)}px, ${fy.toFixed(0)}px, 0)`;
+          });
+        }
+      });
+      stageHero.addEventListener("pointerleave", () => follow.classList.remove("is-on"));
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      3. Mobile Drawer
      ------------------------------------------------------------------------ */
   const menuToggle = document.querySelector("[data-menu-toggle]");
@@ -164,7 +232,7 @@
             }
           });
         },
-        { rootMargin: "0px 0px -6% 0px", threshold: 0.08 }
+        { rootMargin: "0px 0px -6% 0px", threshold: 0 }
       );
 
       revealTargets.forEach((el) => {
