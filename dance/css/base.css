@@ -217,38 +217,39 @@ dd {
 }
 
 /* ==========================================================================
-   Motion System — Perceptible Hero Opening & Scroll Choreography
+   Motion System — Energetic Hero Opening, Pop-In Scroll Choreography & Beat Ornaments
    ========================================================================== */
 
 /* 1. Opening Hero Choreography (activates immediately on load via .is-loaded) */
 .hero-line-mask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.08em;
+  padding-bottom: 0.12em;
 }
 
 .js-ready .hero-line {
   display: inline-block;
   opacity: 0;
-  transform: translateY(108%);
+  transform: translateY(112%) rotate(1.6deg);
+  transform-origin: left bottom;
   transition:
-    transform var(--duration-hero) var(--ease-choreo),
-    opacity 0.55s ease;
-  transition-delay: calc(var(--hero-order, 0) * 110ms + 90ms);
+    transform var(--duration-hero) var(--ease-pop),
+    opacity 0.5s ease;
+  transition-delay: calc(var(--hero-order, 0) * 105ms + 70ms);
 }
 
 .js-ready.is-loaded .hero-line {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) rotate(0deg);
 }
 
 .js-ready .hero-anim {
   opacity: 0;
-  transform: translateY(34px);
+  transform: translateY(38px) scale(0.95);
   transition:
-    transform var(--duration-hero) var(--ease-choreo),
-    opacity 0.65s ease;
-  transition-delay: calc(var(--hero-order, 0) * 105ms + 60ms);
+    transform var(--duration-hero) var(--ease-pop),
+    opacity 0.55s ease;
+  transition-delay: calc(var(--hero-order, 0) * 95ms + 50ms);
 }
 
 .js-ready.is-loaded .hero-anim {
@@ -258,7 +259,7 @@ dd {
 
 .js-ready .hero-anim.section-eyebrow::before {
   transform: scaleX(0);
-  transition: transform 0.7s var(--ease-choreo) 120ms;
+  transition: transform 0.65s var(--ease-bounce) 100ms;
 }
 
 .js-ready.is-loaded .hero-anim.section-eyebrow::before {
@@ -267,10 +268,10 @@ dd {
 
 .js-ready .hero-visual-anim {
   opacity: 0;
-  transform: translateY(42px) scale(0.92) rotate(-1.6deg);
+  transform: translateY(48px) scale(0.88) rotate(-3deg);
   transition:
-    transform 1.05s var(--ease-choreo) 180ms,
-    opacity 0.75s ease 140ms;
+    transform 0.96s var(--ease-pop) 140ms,
+    opacity 0.65s ease 100ms;
 }
 
 .js-ready.is-loaded .hero-visual-anim {
@@ -278,45 +279,120 @@ dd {
   transform: none;
 }
 
-/* 2. Scroll-Triggered Reveals (IntersectionObserver) */
+/* 2. Energetic Pop-In Scroll Reveals (IntersectionObserver) */
 .js-ready .reveal,
 .js-ready .reveal-left,
 .js-ready .reveal-right,
-.js-ready .reveal-scale {
+.js-ready .reveal-scale,
+.js-ready .reveal-pop {
   opacity: 0;
-  will-change: transform, opacity;
   transition:
-    opacity var(--duration-reveal) var(--ease-choreo),
-    transform var(--duration-reveal) var(--ease-choreo);
-  transition-delay: calc(var(--stagger, 0) * 95ms);
+    opacity 0.58s ease,
+    transform var(--duration-reveal) var(--ease-pop);
+  transition-delay: calc(var(--stagger, 0) * 85ms);
 }
 
 .js-ready .reveal {
-  transform: translateY(48px) scale(0.97);
+  transform: translateY(52px) scale(0.94);
+}
+
+.js-ready .reveal-pop {
+  transform: translateY(44px) scale(0.84) rotate(-2deg);
 }
 
 .js-ready .reveal-left {
-  transform: translateX(-54px);
+  transform: translateX(-56px) rotate(-2deg);
 }
 
 .js-ready .reveal-right {
-  transform: translateX(54px);
+  transform: translateX(56px) rotate(2deg);
 }
 
 .js-ready .reveal-scale {
-  transform: translateY(34px) scale(0.9);
+  transform: translateY(42px) scale(0.86) rotate(-1.5deg);
 }
 
 .js-ready .reveal.is-visible,
+.js-ready .reveal-pop.is-visible,
 .js-ready .reveal-left.is-visible,
 .js-ready .reveal-right.is-visible,
 .js-ready .reveal-scale.is-visible {
   opacity: 1;
   transform: none;
-  will-change: auto;
 }
 
-/* Reduced Motion Accessibility */
+/* Eyebrow bar pops out smoothly when section heading reveals */
+.js-ready .reveal .section-eyebrow::before,
+.js-ready .reveal-left .section-eyebrow::before,
+.js-ready .reveal-right .section-eyebrow::before,
+.js-ready .reveal-scale .section-eyebrow::before {
+  transform: scaleX(0);
+  transition: transform 0.65s var(--ease-bounce) 140ms;
+}
+
+.js-ready .is-visible .section-eyebrow::before {
+  transform: scaleX(1);
+}
+
+/* 3. Global Rhythmic Beat & Sparkle Keyframes (GPU transform/opacity only) */
+@keyframes beatHop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  28% {
+    transform: translateY(-10px) scale(1.06) rotate(-3deg);
+  }
+  52% {
+    transform: translateY(-2px) scale(0.98) rotate(2deg);
+  }
+  74% {
+    transform: translateY(-6px) scale(1.03);
+  }
+}
+
+@keyframes noteFloatBeat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg) scale(1);
+  }
+  25% {
+    transform: translate3d(4px, -14px, 0) rotate(8deg) scale(1.1);
+  }
+  50% {
+    transform: translate3d(-2px, -4px, 0) rotate(-4deg) scale(0.96);
+  }
+  75% {
+    transform: translate3d(3px, -11px, 0) rotate(5deg) scale(1.06);
+  }
+}
+
+@keyframes sparkleTwinkle {
+  0%,
+  100% {
+    transform: scale(0.75) rotate(0deg);
+    opacity: 0.45;
+  }
+  40% {
+    transform: scale(1.22) rotate(45deg);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(0.92) rotate(90deg);
+    opacity: 0.72;
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Reduced Motion Accessibility — stops vigorous & continuous motion cleanly */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -335,6 +411,7 @@ dd {
   .js-ready .hero-anim,
   .js-ready .hero-visual-anim,
   .js-ready .reveal,
+  .js-ready .reveal-pop,
   .js-ready .reveal-left,
   .js-ready .reveal-right,
   .js-ready .reveal-scale {
@@ -342,7 +419,18 @@ dd {
     transform: none !important;
   }
 
-  .js-ready .hero-anim.section-eyebrow::before {
+  .js-ready .section-eyebrow::before {
     transform: scaleX(1) !important;
+  }
+
+  .cta-pulse-wrap::before,
+  .btn::after,
+  .header-cta::after,
+  .sp-floating-btn--accent::after {
+    display: none !important;
+  }
+
+  [data-scroll-dance] {
+    transform: none !important;
   }
 }

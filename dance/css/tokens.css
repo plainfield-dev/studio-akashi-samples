@@ -52,14 +52,16 @@
   --section-pad-y: clamp(72px, 9.5vw, 132px);
   --header-height: 76px;
 
-  /* Motion — Perceptible, choreographed curves */
+  /* Motion — Energetic, rhythmic dance choreography curves */
   --ease-choreo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-bounce: cubic-bezier(0.34, 1.38, 0.64, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-pop: cubic-bezier(0.28, 1.42, 0.56, 1);
   --duration-fast: 0.28s;
   --duration-base: 0.65s;
-  --duration-reveal: 0.82s;
-  --duration-hero: 0.92s;
+  --duration-reveal: 0.78s;
+  --duration-hero: 0.88s;
+  --beat-tempo: 0.96s;
 
   /* Elevation & Radius */
   --shadow-card: 0 18px 44px rgba(20, 36, 56, 0.1);

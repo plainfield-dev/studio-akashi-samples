@@ -130,6 +130,8 @@
 }
 
 .header-cta {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -148,10 +150,23 @@
     box-shadow var(--duration-fast) var(--ease-snap);
 }
 
+.header-cta::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -70%;
+  width: 48%;
+  height: 140%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-24deg) translateX(0);
+  animation: ctaSheen 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
 .header-cta:hover {
   background-color: var(--accent-coral-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(217, 70, 53, 0.28);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 10px 24px rgba(217, 70, 53, 0.34);
 }
 
 .menu-toggle {
@@ -272,8 +287,31 @@
   margin-top: 28px;
 }
 
-/* --- Buttons --- */
+/* --- Buttons & Eye-Catching CTA Pulse / Sheen --- */
+.cta-pulse-wrap {
+  position: relative;
+  display: inline-flex;
+  border-radius: 999px;
+}
+
+.cta-pulse-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 2.5px solid var(--accent-coral);
+  opacity: 0;
+  pointer-events: none;
+  animation: ctaPulseRing 2.1s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
+.cta-pulse-wrap--amber::before {
+  border-color: var(--accent-amber);
+}
+
 .btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -294,19 +332,38 @@
 }
 
 .btn:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px) scale(1.025);
+}
+
+.btn-primary,
+.btn-light {
+  isolation: isolate;
+}
+
+.btn-primary::after,
+.btn-light::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -75%;
+  width: 46%;
+  height: 140%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-24deg) translateX(0);
+  animation: ctaSheen 3.1s ease-in-out infinite;
+  pointer-events: none;
 }
 
 .btn-primary {
   background-color: var(--accent-coral);
   color: var(--ink-on-dark);
-  box-shadow: 0 12px 26px rgba(217, 70, 53, 0.24);
+  box-shadow: 0 12px 26px rgba(217, 70, 53, 0.28);
 }
 
 .btn-primary:hover {
   background-color: var(--accent-coral-hover);
   border-color: var(--accent-coral-hover);
-  box-shadow: 0 16px 32px rgba(217, 70, 53, 0.32);
+  box-shadow: 0 16px 34px rgba(217, 70, 53, 0.38);
 }
 
 .btn-ghost {
@@ -324,12 +381,47 @@
   background-color: var(--accent-amber);
   border-color: var(--accent-amber);
   color: var(--bg-navy);
+  box-shadow: 0 12px 28px rgba(240, 180, 67, 0.28);
 }
 
 .btn-light:hover {
   background-color: var(--ink-on-dark);
   border-color: var(--ink-on-dark);
   color: var(--bg-navy);
+}
+
+@keyframes ctaSheen {
+  0%,
+  55% {
+    transform: skewX(-24deg) translateX(0);
+    opacity: 0;
+  }
+  62% {
+    opacity: 1;
+  }
+  92% {
+    transform: skewX(-24deg) translateX(520%);
+    opacity: 0.9;
+  }
+  100% {
+    transform: skewX(-24deg) translateX(520%);
+    opacity: 0;
+  }
+}
+
+@keyframes ctaPulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.13, 1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.13, 1.38);
+    opacity: 0;
+  }
 }
 
 .btn-arrow {
@@ -442,13 +534,13 @@
 }
 
 .tab-panel {
-  animation: fadePanel 0.55s var(--ease-choreo);
+  animation: fadePanel 0.52s var(--ease-pop);
 }
 
 @keyframes fadePanel {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(20px) scale(0.97);
   }
   to {
     opacity: 1;
@@ -1051,8 +1143,237 @@ textarea.form-control {
   }
 
   .sp-floating-btn--accent {
+    position: relative;
+    overflow: hidden;
     background-color: var(--accent-coral);
     border-color: var(--accent-coral);
     color: var(--ink-on-dark);
   }
+
+  .sp-floating-btn--accent::after {
+    content: "";
+    position: absolute;
+    top: -20%;
+    left: -75%;
+    width: 48%;
+    height: 140%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    transform: skewX(-24deg) translateX(0);
+    animation: ctaSheen 3.4s ease-in-out infinite;
+    pointer-events: none;
+  }
 }
+
+/* ==========================================================================
+   Rhythmic Equalizer Bars, Floating Beat Motifs & Scroll-Dancing Ornaments
+   ========================================================================== */
+
+/* --- Live Dancing Equalizer Bars (GPU scaleY only) --- */
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 18px;
+  vertical-align: middle;
+  margin-left: 8px;
+}
+
+.eq-bars span {
+  display: block;
+  width: 3.5px;
+  height: 100%;
+  border-radius: 999px;
+  transform-origin: center bottom;
+  background-color: var(--accent-coral);
+  animation: eqBounce 0.86s ease-in-out infinite;
+}
+
+.eq-bars span:nth-child(1) {
+  animation-duration: 0.72s;
+  animation-delay: -0.1s;
+}
+
+.eq-bars span:nth-child(2) {
+  background-color: var(--accent-amber-dark);
+  animation-duration: 0.58s;
+  animation-delay: -0.35s;
+}
+
+.eq-bars span:nth-child(3) {
+  background-color: var(--accent-teal);
+  animation-duration: 0.82s;
+  animation-delay: -0.22s;
+}
+
+.eq-bars span:nth-child(4) {
+  background-color: var(--accent-coral);
+  animation-duration: 0.64s;
+  animation-delay: -0.48s;
+}
+
+.eq-bars span:nth-child(5) {
+  background-color: var(--accent-teal);
+  animation-duration: 0.78s;
+  animation-delay: -0.16s;
+}
+
+.section-dark .eq-bars span:nth-child(1),
+.section-dark .eq-bars span:nth-child(4) {
+  background-color: var(--accent-amber);
+}
+
+.section-dark .eq-bars span:nth-child(2) {
+  background-color: #ff7c6b;
+}
+
+.section-dark .eq-bars span:nth-child(3),
+.section-dark .eq-bars span:nth-child(5) {
+  background-color: var(--accent-teal-light);
+}
+
+@keyframes eqBounce {
+  0%,
+  100% {
+    transform: scaleY(0.24);
+  }
+  42% {
+    transform: scaleY(1);
+  }
+  70% {
+    transform: scaleY(0.42);
+  }
+}
+
+/* --- Floating Music Notes & Twinkling Sparkles (Hero / Subpage Hero / CTA) --- */
+.beat-stage-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.beat-stage-decor + .container,
+.beat-stage-decor + .container-narrow {
+  position: relative;
+  z-index: 1;
+}
+
+.beat-note,
+.beat-sparkle {
+  position: absolute;
+  display: block;
+}
+
+.beat-note {
+  color: var(--accent-coral);
+  opacity: 0.34;
+  animation: noteFloatBeat 2.4s ease-in-out infinite;
+}
+
+.beat-note--teal {
+  color: var(--accent-teal);
+  animation-duration: 2.8s;
+  animation-delay: -0.9s;
+}
+
+.beat-note--amber {
+  color: var(--accent-amber-dark);
+  opacity: 0.4;
+  animation-duration: 2.2s;
+  animation-delay: -0.45s;
+}
+
+.section-dark .beat-note {
+  color: var(--accent-amber);
+  opacity: 0.45;
+}
+
+.section-dark .beat-note--teal {
+  color: var(--accent-teal-light);
+  opacity: 0.42;
+}
+
+.beat-sparkle {
+  color: var(--accent-amber-dark);
+  opacity: 0.52;
+  animation: sparkleTwinkle 2.1s ease-in-out infinite;
+}
+
+.beat-sparkle--coral {
+  color: var(--accent-coral);
+  animation-duration: 2.6s;
+  animation-delay: -0.8s;
+}
+
+.beat-sparkle--teal {
+  color: var(--accent-teal);
+  animation-duration: 2.3s;
+  animation-delay: -1.3s;
+}
+
+.section-dark .beat-sparkle {
+  color: var(--accent-amber);
+  opacity: 0.72;
+}
+
+.section-dark .beat-sparkle--teal {
+  color: var(--accent-teal-light);
+  opacity: 0.65;
+}
+
+/* --- Scroll-Reactive Dancing Ornaments (Driven by minimal rAF scroll transform) --- */
+.scroll-dance-ornament {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.24;
+  transition: opacity 0.4s ease;
+}
+
+.section-dark .scroll-dance-ornament {
+  opacity: 0.3;
+}
+
+.scroll-dance-ornament--tr {
+  top: clamp(18px, 3vw, 40px);
+  right: clamp(12px, 3vw, 48px);
+  width: clamp(68px, 8vw, 112px);
+  height: clamp(68px, 8vw, 112px);
+}
+
+.scroll-dance-ornament--bl {
+  bottom: clamp(18px, 3vw, 44px);
+  left: clamp(10px, 2.5vw, 44px);
+  width: clamp(60px, 7vw, 96px);
+  height: clamp(60px, 7vw, 96px);
+}
+
+.section > .container,
+.section > .container-narrow {
+  position: relative;
+  z-index: 1;
+}
+
+/* Class filter card bounce when shown */
+.class-card.is-filter-pop {
+  animation: filterPop 0.48s var(--ease-pop);
+}
+
+@keyframes filterPop {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .scroll-dance-ornament {
+    opacity: 0.16;
+  }
+}
+

@@ -36,6 +36,9 @@
   const parallaxTargets = prefersReduced
     ? []
     : Array.from(document.querySelectorAll("[data-parallax]"));
+  const scrollDanceTargets = prefersReduced
+    ? []
+    : Array.from(document.querySelectorAll("[data-scroll-dance]"));
 
   let scrollTicking = false;
 
@@ -66,6 +69,22 @@
         const speed = Number(el.dataset.parallax) || 0.08;
         const offset = Math.max(-28, Math.min(28, y * speed));
         el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+      });
+    }
+
+    if (scrollDanceTargets.length > 0) {
+      scrollDanceTargets.forEach((el, idx) => {
+        const mode = el.dataset.scrollDance;
+        const dir = idx % 2 === 0 ? 1 : -1;
+        if (mode === "spin") {
+          const deg = ((y * 0.16 * dir) % 360).toFixed(1);
+          const bob = (Math.sin(y * 0.015 + idx) * 10).toFixed(1);
+          el.style.transform = `translate3d(0, ${bob}px, 0) rotate(${deg}deg)`;
+        } else {
+          const bounce = (Math.sin(y * 0.018 + idx) * 14).toFixed(1);
+          const tilt = (Math.cos(y * 0.014 + idx) * 12 * dir).toFixed(1);
+          el.style.transform = `translate3d(0, ${bounce}px, 0) rotate(${tilt}deg)`;
+        }
       });
     }
   }
@@ -119,8 +138,10 @@
   /* ------------------------------------------------------------------------
      4. Scroll Reveal (IntersectionObserver + Stagger Choreography)
      ------------------------------------------------------------------------ */
+  const revealSelector = ".reveal, .reveal-pop, .reveal-left, .reveal-right, .reveal-scale";
+
   document.querySelectorAll("[data-stagger]").forEach((group) => {
-    const items = group.querySelectorAll(".reveal, .reveal-left, .reveal-right, .reveal-scale");
+    const items = group.querySelectorAll(revealSelector);
     items.forEach((item, idx) => {
       if (!item.style.getPropertyValue("--stagger")) {
         item.style.setProperty("--stagger", String(idx % 6));
@@ -128,9 +149,7 @@
     });
   });
 
-  const revealTargets = document.querySelectorAll(
-    ".reveal, .reveal-left, .reveal-right, .reveal-scale"
-  );
+  const revealTargets = document.querySelectorAll(revealSelector);
 
   if (revealTargets.length > 0) {
     if (prefersReduced || !("IntersectionObserver" in window)) {
@@ -209,14 +228,19 @@
   if (filterBar && classCards.length > 0) {
     const chips = Array.from(filterBar.querySelectorAll("[data-filter]"));
 
-    function applyFilter(value) {
+    function applyFilter(value, animate) {
       let count = 0;
       classCards.forEach((card) => {
         const tags = (card.dataset.tags || "").split(/\s+/).filter(Boolean);
         const show = value === "all" || tags.includes(value);
         card.hidden = !show;
+        card.classList.remove("is-filter-pop");
         if (show) {
           card.classList.add("is-visible");
+          if (animate && !prefersReduced) {
+            void card.offsetWidth;
+            card.classList.add("is-filter-pop");
+          }
           count += 1;
         }
       });
@@ -229,7 +253,7 @@
     }
 
     chips.forEach((chip) => {
-      chip.addEventListener("click", () => applyFilter(chip.dataset.filter));
+      chip.addEventListener("click", () => applyFilter(chip.dataset.filter, true));
     });
 
     const initialFilter = new URLSearchParams(window.location.search).get("genre");

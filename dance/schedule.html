@@ -62,9 +62,14 @@
 
   <main id="main-content">
     <section class="page-hero">
+      <div class="beat-stage-decor" aria-hidden="true">
+        <svg class="beat-note" style="top:18%;right:10%;width:30px;height:30px;" viewBox="0 0 32 32"><path d="M12 24a4 4 0 1 1-4-4c.8 0 1.5.2 2 .6V7l14-3v15a4 4 0 1 1-4-4c.8 0 1.5.2 2 .6V9.4L12 11.6V24z" fill="currentColor"/></svg>
+        <svg class="beat-sparkle" style="bottom:20%;right:18%;width:24px;height:24px;" viewBox="0 0 32 32"><path d="M16 2l3.4 10.6L30 16l-10.6 3.4L16 30l-3.4-10.6L2 16l10.6-3.4z" fill="currentColor"/></svg>
+        <svg class="beat-note beat-note--teal" style="bottom:16%;right:6%;width:24px;height:24px;" viewBox="0 0 32 32"><path d="M15 23a4 4 0 1 1-4-4c.8 0 1.5.2 2 .6V6h3c2.4 2.8 6 4 9 4.5v3.2c-3-.3-5.8-1.4-8-3.1V23z" fill="currentColor"/></svg>
+      </div>
       <div class="container">
         <nav class="breadcrumb hero-anim" style="--hero-order:0;" aria-label="パンくず"><a href="./index.html">トップ</a><span aria-hidden="true">/</span><span>スケジュール・クラス・講師紹介</span></nav>
-        <p class="section-eyebrow hero-anim" style="--hero-order:1;">Schedule, Classes &amp; Instructors</p>
+        <p class="section-eyebrow hero-anim" style="--hero-order:1;">Schedule, Classes &amp; Instructors<span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></p>
         <h1 class="page-hero-title">
           <span class="hero-line-mask"><span class="hero-line" style="--hero-order:2;">スケジュール・クラス紹介</span></span>
         </h1>
@@ -74,9 +79,13 @@
 
     <!-- Class Lineup with Interactive Filter & Modal -->
     <section id="classes" class="section section-ivory">
+      <svg class="scroll-dance-ornament scroll-dance-ornament--tr" data-scroll-dance="spin" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="42" fill="none" stroke="#d94635" stroke-width="2.5" stroke-dasharray="10 8"/>
+        <path d="M50 22l5.5 22.5L78 50l-22.5 5.5L50 78l-5.5-22.5L22 50l22.5-5.5z" fill="#0f6f7a"/>
+      </svg>
       <div class="container">
         <div class="section-head reveal">
-          <p class="section-eyebrow">Class Lineup</p>
+          <p class="section-eyebrow">Class Lineup<span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></p>
           <h2 class="section-title">クラス一覧</h2>
         </div>
 
@@ -252,15 +261,18 @@
 
     <!-- Weekly Timetable -->
     <section id="timetable" class="section section-sand">
+      <svg class="scroll-dance-ornament scroll-dance-ornament--bl" data-scroll-dance="bounce" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M36 74a11 11 0 1 1-11-11c2.2 0 4.2.6 6 1.7V25l42-9v44a11 11 0 1 1-11-11c2.2 0 4.2.6 6 1.7V32.4L36 39V74z" fill="#0f6f7a"/>
+      </svg>
       <div class="container">
         <div class="section-head reveal">
-          <p class="section-eyebrow">Weekly Timetable</p>
+          <p class="section-eyebrow">Weekly Timetable<span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></p>
           <h2 class="section-title">週間レッスンスケジュール</h2>
           <p class="section-lead">毎週月曜日は休講日です。各クラス60分（リトルは50分）。振替受講もこの時間割の中から自由に選べます。</p>
         </div>
 
         <div class="timetable-grid" data-stagger>
-          <article class="day-card reveal">
+          <article class="day-card reveal-pop">
             <header class="day-head"><h3 class="day-jp">火曜日</h3><span class="day-en">TUE</span></header>
             <ul class="day-slots">
               <li class="slot-item slot-item--jazz">
@@ -281,7 +293,7 @@
             </ul>
           </article>
 
-          <article class="day-card reveal">
+          <article class="day-card reveal-pop">
             <header class="day-head"><h3 class="day-jp">水曜日</h3><span class="day-en">WED</span></header>
             <ul class="day-slots">
               <li class="slot-item slot-item--kids">
@@ -302,7 +314,7 @@
             </ul>
           </article>
 
-          <article class="day-card reveal">
+          <article class="day-card reveal-pop">
             <header class="day-head"><h3 class="day-jp">木曜日</h3><span class="day-en">THU</span></header>
             <ul class="day-slots">
               <li class="slot-item slot-item--jazz">
@@ -323,7 +335,7 @@
             </ul>
           </article>
 
-          <article class="day-card reveal">
+          <article class="day-card reveal-pop">
             <header class="day-head"><h3 class="day-jp">金曜日</h3><span class="day-en">FRI</span></header>
             <ul class="day-slots">
               <li class="slot-item slot-item--jazz">
@@ -344,7 +356,7 @@
             </ul>
           </article>
 
-          <article class="day-card reveal">
+          <article class="day-card reveal-pop">
             <header class="day-head"><h3 class="day-jp">土曜日</h3><span class="day-en">SAT</span></header>
             <ul class="day-slots">
               <li class="slot-item slot-item--kids">
@@ -365,7 +377,7 @@
             </ul>
           </article>
 
-          <article class="day-card reveal">
+          <article class="day-card reveal-pop">
             <header class="day-head"><h3 class="day-jp">日曜日</h3><span class="day-en">SUN</span></header>
             <ul class="day-slots">
               <li class="slot-item slot-item--jazz">
@@ -391,9 +403,13 @@
 
     <!-- Full Instructors Section -->
     <section id="instructors" class="section section-dark">
+      <svg class="scroll-dance-ornament scroll-dance-ornament--tr" data-scroll-dance="spin" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="40" fill="none" stroke="#6ec4cc" stroke-width="2" stroke-dasharray="12 8"/>
+        <path d="M50 18l6.5 25.5L82 50l-25.5 6.5L50 82l-6.5-25.5L18 50l25.5-6.5z" fill="#f0b443"/>
+      </svg>
       <div class="container">
         <div class="section-head reveal">
-          <p class="section-eyebrow">Instructors</p>
+          <p class="section-eyebrow">Instructors<span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></p>
           <h2 class="section-title">講師紹介</h2>
           <p class="section-lead">現場経験豊かな4名のインストラクターが、生徒さんひとりひとりの「踊りたい気持ち」に寄り添います（※登場人物はすべて架空です）。</p>
         </div>
@@ -448,11 +464,17 @@
 
     <!-- CTA Band -->
     <section class="section section-dark cta-band" style="border-top:1px solid var(--line-on-dark);">
+      <div class="beat-stage-decor" aria-hidden="true">
+        <svg class="beat-note" style="top:18%;left:8%;width:30px;height:30px;" viewBox="0 0 32 32"><path d="M12 24a4 4 0 1 1-4-4c.8 0 1.5.2 2 .6V7l14-3v15a4 4 0 1 1-4-4c.8 0 1.5.2 2 .6V9.4L12 11.6V24z" fill="currentColor"/></svg>
+        <svg class="beat-sparkle" style="bottom:20%;left:14%;width:24px;height:24px;" viewBox="0 0 32 32"><path d="M16 2l3.4 10.6L30 16l-10.6 3.4L16 30l-3.4-10.6L2 16l10.6-3.4z" fill="currentColor"/></svg>
+        <svg class="beat-note beat-note--teal" style="top:20%;right:10%;width:28px;height:28px;" viewBox="0 0 32 32"><path d="M15 23a4 4 0 1 1-4-4c.8 0 1.5.2 2 .6V6h3c2.4 2.8 6 4 9 4.5v3.2c-3-.3-5.8-1.4-8-3.1V23z" fill="currentColor"/></svg>
+        <svg class="beat-sparkle beat-sparkle--teal" style="bottom:18%;right:14%;width:22px;height:22px;" viewBox="0 0 32 32"><path d="M16 2l3.4 10.6L30 16l-10.6 3.4L16 30l-3.4-10.6L2 16l10.6-3.4z" fill="currentColor"/></svg>
+      </div>
       <div class="container-narrow reveal-scale">
-        <p class="section-eyebrow">Trial Reservation</p>
+        <p class="section-eyebrow">Trial Reservation<span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></p>
         <h2 class="section-title">気になるクラスで、<br>まずは1回体験してみませんか？</h2>
         <p class="section-lead" style="margin-inline:auto;">クラス選びのご相談だけでも大歓迎です。年齢や経験に合わせて最適な枠をご案内します。</p>
-        <a class="btn btn-light" href="./trial.html"><span>体験・問い合わせフォームへ</span><svg class="btn-arrow" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        <span class="cta-pulse-wrap cta-pulse-wrap--amber"><a class="btn btn-light" href="./trial.html"><span>体験・問い合わせフォームへ</span><svg class="btn-arrow" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></span>
       </div>
     </section>
   </main>

@@ -62,9 +62,14 @@
 
   <main id="main-content">
     <section class="page-hero">
+      <div class="beat-stage-decor" aria-hidden="true">
+        <svg class="beat-note" style="top:18%;right:10%;width:30px;height:30px;" viewBox="0 0 32 32"><path d="M12 24a4 4 0 1 1-4-4c.8 0 1.5.2 2 .6V7l14-3v15a4 4 0 1 1-4-4c.8 0 1.5.2 2 .6V9.4L12 11.6V24z" fill="currentColor"/></svg>
+        <svg class="beat-sparkle beat-sparkle--coral" style="bottom:20%;right:18%;width:24px;height:24px;" viewBox="0 0 32 32"><path d="M16 2l3.4 10.6L30 16l-10.6 3.4L16 30l-3.4-10.6L2 16l10.6-3.4z" fill="currentColor"/></svg>
+        <svg class="beat-note beat-note--teal" style="bottom:16%;right:6%;width:24px;height:24px;" viewBox="0 0 32 32"><path d="M15 23a4 4 0 1 1-4-4c.8 0 1.5.2 2 .6V6h3c2.4 2.8 6 4 9 4.5v3.2c-3-.3-5.8-1.4-8-3.1V23z" fill="currentColor"/></svg>
+      </div>
       <div class="container">
         <nav class="breadcrumb hero-anim" style="--hero-order:0;" aria-label="パンくず"><a href="./index.html">トップ</a><span aria-hidden="true">/</span><span>体験・お問い合わせ</span></nav>
-        <p class="section-eyebrow hero-anim" style="--hero-order:1;">Trial &amp; Contact</p>
+        <p class="section-eyebrow hero-anim" style="--hero-order:1;">Trial &amp; Contact<span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></p>
         <h1 class="page-hero-title">
           <span class="hero-line-mask"><span class="hero-line" style="--hero-order:2;">体験レッスン・お問い合わせ</span></span>
         </h1>
@@ -74,25 +79,29 @@
 
     <!-- 4 Steps -->
     <section class="section section-ivory">
+      <svg class="scroll-dance-ornament scroll-dance-ornament--tr" data-scroll-dance="spin" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="42" fill="none" stroke="#d94635" stroke-width="2.5" stroke-dasharray="10 8"/>
+        <path d="M50 22l5.5 22.5L78 50l-22.5 5.5L50 78l-5.5-22.5L22 50l22.5-5.5z" fill="#0f6f7a"/>
+      </svg>
       <div class="container">
         <div class="section-head reveal">
           <p class="section-eyebrow">Trial Flow</p>
           <h2 class="section-title">体験当日の流れ</h2>
         </div>
         <ol class="steps" data-stagger>
-          <li class="step reveal">
+          <li class="step reveal-pop">
             <h3 class="step-title">WEBからお申込</h3>
             <p class="step-text">下記フォームより希望クラスと日程をお選びください。未定のまま相談も可能です。</p>
           </li>
-          <li class="step reveal">
+          <li class="step reveal-pop">
             <h3 class="step-title">ご案内メール受信</h3>
             <p class="step-text">1営業日以内に、空き状況と当日の持ち物・入室方法をご連絡します。</p>
           </li>
-          <li class="step reveal">
+          <li class="step reveal-pop">
             <h3 class="step-title">15分前にスタジオ集合</h3>
             <p class="step-text">更衣室でお着替え。体験時の室内シューズ無料貸出も受付でお渡しします。</p>
           </li>
-          <li class="step reveal">
+          <li class="step reveal-pop">
             <h3 class="step-title">レッスン体験＆ご案内</h3>
             <p class="step-text">60分のレッスンを体験後、ご希望の方に料金や通い方をご案内。無理な勧誘はありません。</p>
           </li>
@@ -102,6 +111,9 @@
 
     <!-- Trial Form Section -->
     <section class="section section-sand">
+      <svg class="scroll-dance-ornament scroll-dance-ornament--bl" data-scroll-dance="bounce" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M36 74a11 11 0 1 1-11-11c2.2 0 4.2.6 6 1.7V25l42-9v44a11 11 0 1 1-11-11c2.2 0 4.2.6 6 1.7V32.4L36 39V74z" fill="#d94635"/>
+      </svg>
       <div class="container">
         <div class="reserve-layout">
           <div class="reveal-left">
@@ -115,7 +127,7 @@
               <li>当日ご入会で体験料キャッシュバック＆入会金半額になります</li>
             </ul>
             <div class="trial-offer-box">
-              <p class="font-en" style="letter-spacing:0.16em;color:var(--accent-teal-light);font-weight:600;">FIRST TRIAL CAMPAIGN</p>
+              <p class="font-en" style="letter-spacing:0.16em;color:var(--accent-teal-light);font-weight:600;">FIRST TRIAL CAMPAIGN<span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></p>
               <p class="trial-offer-price">&yen;1,000 <span style="font-size:1rem;font-weight:400;color:var(--ink-on-dark-soft);">税込 / 1回（2クラスまで体験OK）</span></p>
               <p style="margin-top:8px;color:var(--ink-on-dark-soft);">※見学のみの場合は無料です。K-POPとジャズを1回ずつ試す方も増えています。</p>
             </div>
@@ -209,7 +221,7 @@
                   <p class="form-error" data-error-for="trial-agree" role="alert"></p>
                 </div>
               </div>
-              <button type="submit" class="btn btn-primary" style="margin-top:16px;"><span>入力内容を確認する（デモ）</span><svg class="btn-arrow" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+              <span class="cta-pulse-wrap" style="margin-top:16px;"><button type="submit" class="btn btn-primary"><span>入力内容を確認する（デモ）</span><svg class="btn-arrow" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></span>
             </form>
 
             <div class="reserve-result" data-reserve-result hidden>
@@ -224,6 +236,10 @@
 
     <!-- FAQ Section -->
     <section id="faq" class="section section-ivory">
+      <svg class="scroll-dance-ornament scroll-dance-ornament--tr" data-scroll-dance="spin" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="40" fill="none" stroke="#0f6f7a" stroke-width="2" stroke-dasharray="10 8"/>
+        <path d="M50 22l5.5 22.5L78 50l-22.5 5.5L50 78l-5.5-22.5L22 50l22.5-5.5z" fill="#f0b443"/>
+      </svg>
       <div class="container-narrow">
         <div class="section-head reveal">
           <p class="section-eyebrow">FAQ</p>
