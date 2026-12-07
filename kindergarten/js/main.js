@@ -54,4 +54,37 @@
       if (result) { result.classList.add('is-show'); result.focus(); }
     });
   }
+
+  // おしゃべりどんぐり（タップで吹き出しのセリフが変わり、小さく跳ねる）
+  var acornBtn = document.querySelector('[data-acorn-btn]');
+  var acornBubble = document.querySelector('[data-acorn-bubble]');
+  if (acornBtn && acornBubble) {
+    var lines = [
+      'いっしょにあそぼ！',
+      'どんぐりころころ♪',
+      'きょうもげんきいっぱい！',
+      'おそとであそぼうね！',
+      'にこにこえがおがすてき！',
+      'おはなみつけたよ！',
+      'またあそびにきてね♪'
+    ];
+    var lineIdx = 0;
+    var hideTimer = null;
+    var hopTimer = null;
+    acornBtn.addEventListener('click', function () {
+      acornBubble.textContent = lines[lineIdx];
+      lineIdx = (lineIdx + 1) % lines.length;
+      acornBubble.classList.add('is-show');
+
+      acornBtn.classList.remove('is-hop');
+      void acornBtn.offsetWidth;
+      acornBtn.classList.add('is-hop');
+
+      clearTimeout(hopTimer);
+      hopTimer = setTimeout(function () { acornBtn.classList.remove('is-hop'); }, 600);
+
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(function () { acornBubble.classList.remove('is-show'); }, 3800);
+    });
+  }
 })();
