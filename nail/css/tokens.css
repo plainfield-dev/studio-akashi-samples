@@ -4,30 +4,30 @@
    ========================================================================== */
 
 :root {
-  /* Color Palette — Blush, Mauve, Champagne, Plum */
-  --bg-blush: #faf3ef;
-  --bg-petal: #f3e5e0;
-  --bg-petal-deep: #ead6d2;
-  --bg-plum: #3a2430;
-  --bg-plum-soft: #4a2f3d;
+  /* Color Palette — Sakura Pink, Rose, Champagne, Berry */
+  --bg-blush: #fff6f8;
+  --bg-petal: #fde9ef;
+  --bg-petal-deep: #f9d5e1;
+  --bg-plum: #7a3556;
+  --bg-plum-soft: #8c4467;
 
-  --ink-primary: #3a2a30;
-  --ink-secondary: #54404a;
-  --ink-muted: #6b5560;
+  --ink-primary: #4a2c3a;
+  --ink-secondary: #5e404e;
+  --ink-muted: #75566a;
 
-  --ink-on-dark: #faf1ec;
-  --ink-on-dark-soft: #e4d2cf;
-  --ink-on-dark-muted: #c9b3b3;
+  --ink-on-dark: #fff7f9;
+  --ink-on-dark-soft: #fbe3ea;
+  --ink-on-dark-muted: #f1cbd8;
 
-  --accent-mauve: #8a4f5f;          /* AA on blush */
-  --accent-mauve-hover: #6e3b4a;
-  --accent-gold: #7d5f2e;           /* AA on blush */
-  --accent-gold-light: #d4b57e;     /* AA on plum */
+  --accent-mauve: #b03f6c;          /* AA on blush */
+  --accent-mauve-hover: #8e2f55;
+  --accent-gold: #8a5d2a;           /* AA on blush */
+  --accent-gold-light: #f4d3a0;     /* AA on plum */
   --accent-sage: #5c7a64;
 
-  --line-subtle: rgba(58, 42, 48, 0.14);
-  --line-strong: rgba(58, 42, 48, 0.32);
-  --line-on-dark: rgba(250, 241, 236, 0.18);
+  --line-subtle: rgba(176, 63, 108, 0.16);
+  --line-strong: rgba(176, 63, 108, 0.36);
+  --line-on-dark: rgba(255, 247, 249, 0.24);
 
   /* Typography */
   --font-serif-jp: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
@@ -43,6 +43,10 @@
   --text-h2: clamp(1.65rem, 1.3rem + 1.5vw, 2.5rem);
   --text-h1: clamp(1.9rem, 1.4rem + 1.9vw, 3rem);
 
+  /* Shape — rounded, soft */
+  --radius-md: 24px;
+  --radius-lg: 40px;
+
   /* Layout & Spacing */
   --container-max: 1200px;
   --container-narrow: 900px;
@@ -56,7 +60,7 @@
   --duration-base: 0.7s;
 
   /* Elevation */
-  --shadow-soft: 0 22px 54px rgba(74, 40, 55, 0.13);
+  --shadow-soft: 0 22px 54px rgba(176, 63, 108, 0.16);
 
   /* Z-index Scale */
   --z-base: 1;
