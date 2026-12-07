@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Design Tokens — ネイルアトリエ 花影 (HANAKAGE)
+   Studio AKASHI Sample #03 (Nail Salon)
+   ========================================================================== */
+
+:root {
+  /* Color Palette — Blush, Mauve, Champagne, Plum */
+  --bg-blush: #faf3ef;
+  --bg-petal: #f3e5e0;
+  --bg-petal-deep: #ead6d2;
+  --bg-plum: #3a2430;
+  --bg-plum-soft: #4a2f3d;
+
+  --ink-primary: #3a2a30;
+  --ink-secondary: #54404a;
+  --ink-muted: #6b5560;
+
+  --ink-on-dark: #faf1ec;
+  --ink-on-dark-soft: #e4d2cf;
+  --ink-on-dark-muted: #c9b3b3;
+
+  --accent-mauve: #8a4f5f;          /* AA on blush */
+  --accent-mauve-hover: #6e3b4a;
+  --accent-gold: #7d5f2e;           /* AA on blush */
+  --accent-gold-light: #d4b57e;     /* AA on plum */
+  --accent-sage: #5c7a64;
+
+  --line-subtle: rgba(58, 42, 48, 0.14);
+  --line-strong: rgba(58, 42, 48, 0.32);
+  --line-on-dark: rgba(250, 241, 236, 0.18);
+
+  /* Typography */
+  --font-serif-jp: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  --font-serif-en: "Cormorant Garamond", "Georgia", serif;
+  --font-sans-jp: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+
+  /* Fluid Type Scale — body never below 16px */
+  --text-xs: 1rem;
+  --text-sm: 1rem;
+  --text-base: 1rem;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.2rem);
+  --text-h3: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
+  --text-h2: clamp(1.65rem, 1.3rem + 1.5vw, 2.5rem);
+  --text-h1: clamp(1.9rem, 1.4rem + 1.9vw, 3rem);
+
+  /* Layout & Spacing */
+  --container-max: 1200px;
+  --container-narrow: 900px;
+  --gutter: clamp(20px, 4.5vw, 64px);
+  --section-pad-y: clamp(72px, 10vw, 140px);
+  --header-height: 76px;
+
+  /* Motion */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 0.3s;
+  --duration-base: 0.7s;
+
+  /* Elevation */
+  --shadow-soft: 0 22px 54px rgba(74, 40, 55, 0.13);
+
+  /* Z-index Scale */
+  --z-base: 1;
+  --z-header: 100;
+  --z-floating: 150;
+  --z-drawer: 200;
+  --z-modal: 300;
+  --z-skip: 400;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 64px;
+  }
+}
