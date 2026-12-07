@@ -104,3 +104,10 @@
   .amb-balloon { opacity: .5; }
   .amb-walker { opacity: .6; }
 }
+/* 狭い画面：風船は左右の端に半分はみ出させて通し、見出し・本文・ボタンに重ならないようにする（ゆれ幅も小さく） */
+@media (max-width: 1099px) {
+  .amb-balloon--1, .amb-balloon--2, .amb-balloon--3 { left: -24px; }
+  .amb-balloon--4, .amb-balloon--5, .amb-balloon--6 { left: calc(100% - 10px); }
+  .amb-sway { animation-name: amb-sway-narrow; }
+  @keyframes amb-sway-narrow { from { transform: translateX(-3px) rotate(-5deg); } to { transform: translateX(3px) rotate(5deg); } }
+}
