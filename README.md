@@ -8,14 +8,14 @@
 | No. | 業種 | ディレクトリ | ステータス | 概要 |
 | :-: | :--- | :--- | :--- | :--- |
 | 01 | 飲食 | [`food/`](./food/) | **第1弾 実装完了** | 架空店舗「炭火と旬菜 宵凪（YOINAGI）」（現代和食・炭火小料理ビストロ）。3ページ構成（`index.html` / `menu.html` / `reserve.html`） |
-| 02 | 美容院 | [`hair/`](./hair/) | 準備中（第2弾予定） | ミニマルモード・北欧ナチュラル基調のサロン見本サイト予定 |
+| 02 | 美容院 | [`hair/`](./hair/) | **第2弾 実装完了** | 架空店舗「HAIR & HEAD SPA 梢（KOZUE）」（ミニマルモード・北欧ナチュラル基調）。3ページ構成（`index.html` / `menu.html` / `reserve.html`）。スタイル絞り込み・詳細モーダル・スタイリスト指名予約導線を搭載 |
 | 03 | ネイル | [`nail/`](./nail/) | **第3弾 実装完了** | 架空店舗「ネイルアトリエ 花影（HANAKAGE）」。4ページ構成（`index.html` / `menu.html` / `gallery.html` / `reserve.html`）。ブラッシュ×モーヴ×シャンパンゴールドの上品なデザイン |
 
 ## 技術構成
 
 - **Pure HTML5 / Vanilla CSS（4層設計：`tokens.css`, `base.css`, `components.css`, `pages.css`）/ Vanilla ES6+ JavaScript**
 - ビルドステップ不要の純粋静的サイト構成（`.nojekyll` 同梱・相対パス統一で GitHub Pages や一般レンタルサーバーへそのまま配置可能）
-- ビジュアルアセットはすべて自作 SVG（11点）＋ CSS グラデーション・SVGノイズフィルタで構成（外部写真不使用）
+- ビジュアルアセットは各サイトともすべて自作 SVG（`food/` 11点・`hair/` 16点・`nail/` 13点）＋ CSS グラデーション・SVGノイズフィルタで構成（外部写真不使用）
 
 ## ローカル確認手順
 
@@ -23,4 +23,4 @@
 python3 -m http.server 8080
 ```
 
-ブラウザで `http://localhost:8080/` または `http://localhost:8080/food/` を開いて確認できます。
+ブラウザで `http://localhost:8080/`、`http://localhost:8080/food/`、`http://localhost:8080/hair/`、`http://localhost:8080/nail/` を開いて確認できます。
