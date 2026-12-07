@@ -497,6 +497,27 @@ dd {
   clip-path: inset(-48px);
 }
 
+@media (max-width: 768px) {
+  /* Keep the clipped sliver on-screen so IntersectionObserver still fires */
+  .js-ready .reveal-left {
+    transform: translate3d(-24px, 36px, 0) skewX(-8deg);
+  }
+
+  .js-ready .reveal-right {
+    transform: translate3d(24px, 36px, 0) skewX(8deg);
+  }
+
+  .js-ready .reveal {
+    transform: translate3d(-20px, 40px, 0) skewX(-7deg);
+  }
+
+  .js-ready .reveal.is-visible,
+  .js-ready .reveal-left.is-visible,
+  .js-ready .reveal-right.is-visible {
+    transform: none;
+  }
+}
+
 /* Reduced Motion Accessibility — stops vigorous & continuous motion cleanly */
 @media (prefers-reduced-motion: reduce) {
   html {
