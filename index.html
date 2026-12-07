@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio AKASHI｜業種別見本サイト ポートフォリオ</title>
+  <meta name="description" content="受託開発 Studio AKASHI による業種別ホームページ制作見本集（飲食・美容院・ネイル）。すべて完全オリジナルの設計・コピー・SVGビジュアルで制作。">
+  <link rel="icon" href="./food/assets/svg/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+JP:wght@300;400;500&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --ink: #24221f;
+      --muted: #5e5850;
+      --dark: #1a1917;
+      --accent: #9e3e2b;
+      --ochre: #7c6338;
+      --line: rgba(36, 34, 31, 0.14);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans JP", sans-serif;
+      line-height: 1.85;
+      letter-spacing: 0.05em;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .container {
+      max-width: 1120px;
+      margin-inline: auto;
+      padding: clamp(48px, 8vw, 96px) clamp(20px, 5vw, 48px);
+    }
+    .kicker {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--ochre);
+    }
+    h1 {
+      margin: 14px 0 0;
+      font-family: "Shippori Mincho", serif;
+      font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      line-height: 1.45;
+    }
+    .lead {
+      margin: 22px 0 0;
+      max-width: 660px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .grid {
+      margin-top: clamp(44px, 6vw, 72px);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+    .card {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.45);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+    }
+    .card--live:hover {
+      transform: translateY(-4px);
+      border-color: var(--ink);
+    }
+    .card-thumb {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--dark);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-thumb--hair {
+      background: linear-gradient(135deg, #e7e2da 0%, #cfc7bb 100%);
+      color: #4f4a43;
+    }
+    .card-thumb--nail {
+      background: linear-gradient(135deg, #efe5e1 0%, #dcc5be 100%);
+      color: #5b4642;
+    }
+    .thumb-placeholder {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 0.84rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding-inline: 16px;
+      text-align: center;
+    }
+    .card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+    }
+    .card-cat { color: var(--ochre); }
+    .card-status {
+      padding: 2px 10px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .card-status--ready {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .card-title {
+      margin: 4px 0 0;
+      font-family: "Shippori Mincho", serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+    }
+    .card-desc {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    .card-cta {
+      margin-top: auto;
+      padding-top: 16px;
+      font-family: "Shippori Mincho", serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.16em;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-cta-muted { color: var(--muted); }
+    footer {
+      margin-top: 72px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <p class="kicker">Studio AKASHI — Portfolio Showcase</p>
+    <h1>業種別 見本サイト集</h1>
+    <p class="lead">
+      受託開発「Studio AKASHI」によるオリジナルWebサイト制作見本です。
+      実在の店舗・写真・文面を一切流用せず、ブランド設計・タイポグラフィ・オリジナルSVGビジュアル・レスポンシブ設計まで一貫して構築しています。
+    </p>
+
+    <section class="grid" aria-label="業種別サンプル一覧">
+      <a class="card card--live" href="./food/index.html">
+        <div class="card-thumb">
+          <img src="./food/assets/svg/hero-charcoal.svg" width="1600" height="900" alt="第1弾 飲食見本サイト 炭火と旬菜 宵凪のメインビジュアル">
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="card-cat">01 / FOOD</span>
+            <span class="card-status card-status--ready">制作完了</span>
+          </div>
+          <h2 class="card-title">炭火と旬菜 宵凪（YOINAGI）</h2>
+          <p class="card-desc">現代和食・炭火小料理ビストロの3ページ構成サイト（トップ・お品書き・静的デモ予約フォーム）。和紙と墨炭のエディトリアルデザイン。</p>
+          <span class="card-cta">見本サイトを開く →</span>
+        </div>
+      </a>
+
+      <article class="card" aria-label="第2弾 美容院見本サイト 制作予定">
+        <div class="card-thumb card-thumb--hair">
+          <span class="thumb-placeholder">Hair Salon — Coming Soon</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="card-cat">02 / HAIR SALON</span>
+            <span class="card-status">第2弾 準備中</span>
+          </div>
+          <h2 class="card-title">美容院・ヘアサロン見本</h2>
+          <p class="card-desc">ミニマルモード・北欧ナチュラル基調。スタイルギャラリー絞り込みとスタイリスト指名予約導線を備えた設計を予定。</p>
+          <span class="card-cta card-cta-muted">順次公開予定</span>
+        </div>
+      </article>
+
+      <article class="card" aria-label="第3弾 ネイルサロン見本サイト 制作予定">
+        <div class="card-thumb card-thumb--nail">
+          <span class="thumb-placeholder">Nail Salon — Coming Soon</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="card-cat">03 / NAIL SALON</span>
+            <span class="card-status">第3弾 準備中</span>
+          </div>
+          <h2 class="card-title">ネイルサロン見本</h2>
+          <p class="card-desc">フェミニン・ボタニカルラグジュアリー基調。デザインカタログの絞り込みと明朗な定額コース料金表を軸に制作予定。</p>
+          <span class="card-cta card-cta-muted">順次公開予定</span>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 Studio AKASHI</span>
+      <span>※掲載の店舗名・住所・電話番号・地図・メニューはすべてポートフォリオ用の架空情報です。</span>
+    </footer>
+  </main>
+</body>
+</html>
