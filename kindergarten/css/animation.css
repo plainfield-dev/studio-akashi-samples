@@ -43,71 +43,162 @@
 @keyframes bounce { 0%, 100% { transform: translateY(-46px); } 50% { transform: translateY(0) scale(1.08, .92); } }
 @keyframes block-hop { 0%, 60%, 100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-10px) rotate(-4deg); } }
 
-/* ===== ambient: ついてくるどんぐり／通り過ぎる子どもたち／のぼる風船 =====
-   画面固定のレイヤー。pointer-events:none で本文・リンク・ボタン操作を妨げない。
-   CSSアニメーションのみ（base.css の prefers-reduced-motion 全体停止の対象）。 */
+/* ===== ambient: おしゃべりどんぐり／ゆっくり通る小さな子ども／半透明の風船 =====
+   装飾レイヤー(.amb)は pointer-events:none で操作を妨げず、
+   どんぐり(.amb-acorn-wrap)のみタップ可能にする。
+   動きは base.css の prefers-reduced-motion 全体停止の対象。 */
 .amb { position: fixed; inset: 0; z-index: 30; overflow: hidden; pointer-events: none; }
 .amb svg { display: block; overflow: visible; }
 .amb *, .amb svg * { transform-box: fill-box; }
 
-/* 1. ついてくるどんぐり：右端に小さく半分のぞく */
-.amb-follower { position: absolute; right: -14px; bottom: 76px; width: 52px; opacity: .92; animation: amb-peek 7s ease-in-out infinite; }
-.amb-follower-in { transform-origin: 50% 100%; animation: amb-bob 2.8s ease-in-out infinite; }
-@keyframes amb-bob { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-8px) rotate(6deg); } }
-@keyframes amb-peek { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-12px); } }
-@supports (animation-timeline: scroll()) {
-  .amb-follower { animation: amb-scroll-roll linear both, amb-peek 7s ease-in-out infinite; animation-timeline: scroll(root), auto; }
-  @keyframes amb-scroll-roll { from { rotate: -14deg; } to { rotate: 14deg; } }
+/* 1. おしゃべりどんぐり：右下にちょこんと待機、タップで小さく跳ねて吹き出しが出る */
+.amb-acorn-wrap {
+  position: fixed;
+  right: 12px;
+  bottom: 20px;
+  z-index: 35;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.amb-acorn {
+  pointer-events: auto;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 4px;
+  margin: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  width: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.amb-acorn-in {
+  display: block;
+  width: 48px;
+  transform-origin: 50% 100%;
+  animation: amb-bob 3.2s ease-in-out infinite;
+}
+.amb-acorn.is-hop .amb-acorn-in {
+  animation: amb-acorn-hop .55s cubic-bezier(.3, .8, .3, 1);
+}
+@keyframes amb-bob {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-6px) rotate(4deg); }
+}
+@keyframes amb-acorn-hop {
+  0% { transform: translateY(0) scale(1, 1); }
+  30% { transform: translateY(-16px) scale(.94, 1.08); }
+  58% { transform: translateY(0) scale(1.06, .93); }
+  78% { transform: translateY(-6px) scale(.98, 1.03); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+.amb-bubble {
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  margin: 0;
+  width: max-content;
+  max-width: min(240px, calc(100vw - 24px));
+  padding: 10px 16px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--sun);
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(120, 90, 60, .16);
+  font-size: .92rem;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px) scale(.94);
+  transform-origin: 85% 100%;
+  transition: opacity .25s var(--ease), transform .25s var(--ease), visibility .25s;
+}
+.amb-bubble::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: 100%;
+  width: 12px;
+  height: 12px;
+  background: var(--paper);
+  border-right: 3px solid var(--sun);
+  border-bottom: 3px solid var(--sun);
+  transform: translateY(-6px) rotate(45deg);
+  border-bottom-right-radius: 3px;
+}
+.amb-bubble.is-show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
 }
 
-/* 2. たまに横から通り過ぎる子どもたち（約11秒で横断、周期は長め） */
-.amb-walker { position: absolute; bottom: 0; left: -190px; opacity: .92; display: flex; gap: 6px; }
-.amb-walker--a { animation: amb-cross-r 62s linear 9s infinite; }
-.amb-walker--b { left: auto; right: -190px; animation: amb-cross-l 83s linear 34s infinite; }
-.amb-walker--b svg { transform: scaleX(-1); }
-@keyframes amb-cross-r { 0% { transform: translateX(0); } 20%, 100% { transform: translateX(calc(100vw + 380px)); } }
-@keyframes amb-cross-l { 0% { transform: translateX(0); } 20%, 100% { transform: translateX(calc(-100vw - 380px)); } }
-.amb-hop { animation: amb-step .7s ease-in-out infinite; }
-.amb-hop--2 { animation-delay: -.35s; }
-.amb-leg { transform-origin: 50% 0; animation: amb-leg .7s ease-in-out infinite alternate; }
-.amb-leg--r { animation-direction: alternate-reverse; }
-.amb-arm { transform-origin: 50% 10%; animation: amb-arm .7s ease-in-out infinite alternate; }
-.amb-arm--r { animation-direction: alternate-reverse; }
-.amb-ball { transform-origin: 50% 50%; animation: amb-ball .7s ease-in-out infinite; }
-@keyframes amb-step { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
-@keyframes amb-leg { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
-@keyframes amb-arm { from { transform: rotate(-30deg); } to { transform: rotate(30deg); } }
-@keyframes amb-ball { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+/* 2. 画面の下の方を時々ゆっくり通る丸くて笑顔の小さな子ども */
+.amb-walker {
+  position: absolute;
+  bottom: 8px;
+  left: -72px;
+  opacity: .92;
+  animation: amb-stroll 88s linear 10s infinite;
+}
+.amb-waddle {
+  transform-origin: 50% 100%;
+  animation: amb-waddle 1.6s ease-in-out infinite;
+}
+.amb-foot {
+  animation: amb-foot 1.6s ease-in-out infinite;
+}
+.amb-foot--r { animation-delay: -.8s; }
+@keyframes amb-stroll {
+  0% { transform: translateX(0); }
+  26%, 100% { transform: translateX(calc(100vw + 144px)); }
+}
+@keyframes amb-waddle {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-3px) rotate(3deg); }
+}
+@keyframes amb-foot {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
 
-/* 3. 下から上へ、時間差でふわっと飛ぶ風船 */
-.amb-balloon { position: absolute; bottom: -140px; opacity: .88; animation: amb-rise 57s ease-in 14s infinite; }
-.amb-balloon--1 { left: 8%; }
-.amb-balloon--2 { left: 22%; animation-delay: 16.2s; }
-.amb-balloon--3 { left: 14%; animation-delay: 18.1s; }
-.amb-balloon--4 { left: 74%; animation-duration: 71s; animation-delay: 41s; }
-.amb-balloon--5 { left: 86%; animation-duration: 71s; animation-delay: 43.4s; }
-.amb-balloon--6 { left: 66%; animation-duration: 71s; animation-delay: 45.2s; }
-.amb-sway { transform-origin: 50% 60%; animation: amb-sway 3.4s ease-in-out infinite alternate; }
-@keyframes amb-rise { 0% { transform: translateY(0); } 24%, 100% { transform: translateY(calc(-100vh - 300px)); } }
-@keyframes amb-sway { from { transform: translateX(-10px) rotate(-6deg); } to { transform: translateX(10px) rotate(6deg); } }
+/* 3. 半透明で画面内に収まってふんわり浮かぶ風船（どの幅でも端で切れない配置） */
+.amb-balloon {
+  position: absolute;
+  bottom: -120px;
+  opacity: .42;
+  animation: amb-rise 52s ease-in-out 4s infinite;
+}
+.amb-balloon--1 { left: clamp(16px, 3vw, 36px); }
+.amb-balloon--2 { left: clamp(54px, 7vw, 84px); animation-delay: 6.4s; }
+.amb-balloon--3 { left: clamp(32px, 5vw, 58px); animation-delay: 9.2s; }
+.amb-balloon--4 { right: clamp(16px, 3vw, 36px); animation-duration: 64s; animation-delay: 24s; }
+.amb-balloon--5 { right: clamp(54px, 7vw, 84px); animation-duration: 64s; animation-delay: 26.8s; }
+.amb-balloon--6 { right: clamp(32px, 5vw, 58px); animation-duration: 64s; animation-delay: 29.4s; }
+.amb-sway {
+  transform-origin: 50% 60%;
+  animation: amb-sway 3.6s ease-in-out infinite alternate;
+}
+@keyframes amb-rise {
+  0% { transform: translateY(0); }
+  30%, 100% { transform: translateY(calc(-100vh - 240px)); }
+}
+@keyframes amb-sway {
+  from { transform: translateX(-6px) rotate(-4deg); }
+  to { transform: translateX(6px) rotate(4deg); }
+}
+
 @media (max-width: 599px) {
-  .amb-follower { width: 42px; right: -12px; bottom: 64px; }
-  .amb-walker svg { width: 50px; height: auto; }
-  .amb-balloon svg { width: 34px; height: auto; }
-}
-/* 本文に被せない工夫：広い画面では風船を左右の余白レーンに、狭い画面では透かして短時間だけ通す */
-@media (min-width: 1100px) {
-  .amb-balloon--1 { left: 1%; } .amb-balloon--2 { left: 3.6%; } .amb-balloon--3 { left: 6.2%; }
-  .amb-balloon--4 { left: 92%; } .amb-balloon--5 { left: 94.6%; } .amb-balloon--6 { left: 89.4%; }
-}
-@media (max-width: 1099px) {
-  .amb-balloon { opacity: .5; }
-  .amb-walker { opacity: .6; }
-}
-/* 狭い画面：風船は左右の端に半分はみ出させて通し、見出し・本文・ボタンに重ならないようにする（ゆれ幅も小さく） */
-@media (max-width: 1099px) {
-  .amb-balloon--1, .amb-balloon--2, .amb-balloon--3 { left: -24px; }
-  .amb-balloon--4, .amb-balloon--5, .amb-balloon--6 { left: calc(100% - 10px); }
-  .amb-sway { animation-name: amb-sway-narrow; }
-  @keyframes amb-sway-narrow { from { transform: translateX(-3px) rotate(-5deg); } to { transform: translateX(3px) rotate(5deg); } }
+  .amb-acorn-wrap { right: 10px; bottom: 16px; }
+  .amb-acorn { width: 52px; }
+  .amb-acorn-in { width: 44px; }
+  .amb-bubble { font-size: .88rem; padding: 8px 14px; max-width: min(230px, calc(100vw - 20px)); }
+  .amb-walker svg { width: 36px; height: auto; }
+  .amb-balloon svg { width: 32px; height: auto; }
 }
