@@ -49,7 +49,7 @@ main {
 
 .hero-visual {
   position: relative;
-  border-radius: 8px 120px 8px 120px;
+  border-radius: 48px 140px 48px 140px;
   overflow: hidden;
   box-shadow: var(--shadow-soft);
   animation: heroFloat 9s ease-in-out infinite;
@@ -92,7 +92,7 @@ main {
   }
 
   .hero-visual {
-    border-radius: 8px 72px 8px 72px;
+    border-radius: 32px 80px 32px 80px;
   }
 }
 
@@ -105,7 +105,7 @@ main {
 }
 
 .concept-figure {
-  border-radius: 200px 200px 8px 8px;
+  border-radius: 200px 200px 32px 32px;
   overflow: hidden;
   box-shadow: var(--shadow-soft);
 }
@@ -124,7 +124,7 @@ main {
 .pillar {
   padding: 28px 24px;
   background-color: #fff;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border-top: 2px solid var(--accent-gold-light);
 }
 
@@ -183,7 +183,7 @@ main {
 }
 
 .split-figure {
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: var(--shadow-soft);
   max-width: 460px;
@@ -210,7 +210,7 @@ main {
 .artist-card {
   padding: 32px 26px;
   border: 1px solid var(--line-on-dark);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background-color: var(--bg-plum-soft);
 }
 
@@ -260,7 +260,7 @@ main {
 }
 
 .access-map {
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--line-subtle);
 }
@@ -374,7 +374,7 @@ main {
   position: relative;
   padding: 28px 22px;
   background-color: #fff;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 .step::before {
@@ -465,4 +465,151 @@ main {
   .reserve-summary dd {
     margin-bottom: 10px;
   }
+}
+
+/* ==========================================================================
+   Kawaii Layer — sakura pink, pearls, petals & ribbon (自作SVGモチーフ)
+   ========================================================================== */
+
+/* eyebrow: line → pearl */
+.section-eyebrow::before {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #ffd9e5 60%, #eeb3c9);
+  box-shadow: 0 0 0 1px rgba(176, 63, 108, 0.18);
+}
+
+/* section title: pearl row */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 96px;
+  height: 13px;
+  margin-top: 14px;
+  background: url("../assets/svg/pearls.svg") left center / contain no-repeat;
+}
+
+.u-center .section-title::after,
+.cta-band .section-title::after {
+  margin-inline: auto;
+  background-position: center;
+}
+
+/* hero: falling petals */
+.hero::before,
+.hero::after,
+.page-hero::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background: url("../assets/svg/petal.svg") center / contain no-repeat;
+  opacity: 0.75;
+}
+
+.hero::before {
+  top: calc(var(--header-height) + 24px);
+  right: 4%;
+  width: 44px;
+  height: 44px;
+  transform: rotate(25deg);
+}
+
+.hero::after {
+  bottom: 6%;
+  left: 3%;
+  width: 34px;
+  height: 34px;
+  transform: rotate(-30deg);
+}
+
+.page-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.page-hero::before {
+  right: 6%;
+  bottom: 18%;
+  width: 40px;
+  height: 40px;
+  transform: rotate(18deg);
+}
+
+.hero-inner,
+.page-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-visual {
+  border: 6px solid #fff;
+}
+
+.hero-badge,
+.tab-btn {
+  background-color: #fff;
+  border-color: rgba(176, 63, 108, 0.3);
+}
+
+.hero-badge {
+  color: var(--accent-mauve);
+}
+
+/* cards: ribbon bow + soft glow */
+.pillar,
+.step,
+.artist-card {
+  position: relative;
+  box-shadow: 0 14px 34px rgba(176, 63, 108, 0.1);
+  border: 1px solid rgba(176, 63, 108, 0.12);
+}
+
+.pillar::after {
+  content: "";
+  position: absolute;
+  top: -14px;
+  right: 22px;
+  width: 44px;
+  height: 30px;
+  background: url("../assets/svg/bow.svg") center / contain no-repeat;
+}
+
+.split-figure,
+.access-map,
+.concept-figure {
+  border: 5px solid #fff;
+}
+
+.menu-note {
+  border-left: 0;
+  border-radius: var(--radius-md);
+  border: 1px dashed rgba(176, 63, 108, 0.4);
+}
+
+/* scalloped (lace-like) top edge on dark sections & footer */
+.section-dark::before,
+.site-footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -11px;
+  width: 100%;
+  height: 12px;
+  pointer-events: none;
+  background: radial-gradient(circle at 12px 12px, var(--bg-plum) 11.5px, transparent 12px) 0 0 / 24px 12px repeat-x;
+}
+
+.site-footer {
+  position: relative;
+}
+
+.btn-primary,
+.header-cta {
+  background-image: linear-gradient(135deg, #c9507c, #b03f6c);
+  box-shadow: 0 8px 20px rgba(176, 63, 108, 0.25);
+}
+
+.btn-light {
+  background-color: #fff;
 }
