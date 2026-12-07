@@ -1,66 +1,71 @@
 /* ==========================================================================
    Design Tokens — ネイルアトリエ 花影 (HANAKAGE)
-   Studio AKASHI Sample #03 (Nail Salon)
+   Studio AKASHI Sample #03 (Nail Salon) — Editorial Nuance Redesign
    ========================================================================== */
 
 :root {
-  /* Color Palette — Sakura Pink, Rose, Champagne, Berry */
-  --bg-blush: #fff6f8;
-  --bg-petal: #fde9ef;
-  --bg-petal-deep: #f9d5e1;
-  --bg-plum: #7a3556;
-  --bg-plum-soft: #8c4467;
+  /* Color Palette — Sheer Ecru, Warm Sand, Dusty Rose, Espresso Plum */
+  --bg-blush: #faf6f2;
+  --bg-petal: #f2e8e2;
+  --bg-petal-deep: #e8dad2;
+  --bg-surface: #fffdfb;
+  --bg-plum: #2a1d24;
+  --bg-plum-soft: #36262f;
 
-  --ink-primary: #4a2c3a;
-  --ink-secondary: #5e404e;
-  --ink-muted: #75566a;
+  --ink-primary: #2e2228;
+  --ink-secondary: #5d4d55;
+  --ink-muted: #76666e;
 
-  --ink-on-dark: #fff7f9;
-  --ink-on-dark-soft: #fbe3ea;
-  --ink-on-dark-muted: #f1cbd8;
+  --ink-on-dark: #faf4ef;
+  --ink-on-dark-soft: #e5d8d0;
+  --ink-on-dark-muted: #c7b6ae;
 
-  --accent-mauve: #b03f6c;          /* AA on blush */
-  --accent-mauve-hover: #8e2f55;
-  --accent-gold: #8a5d2a;           /* AA on blush */
-  --accent-gold-light: #f4d3a0;     /* AA on plum */
-  --accent-sage: #5c7a64;
+  --accent-mauve: #9e4661;          /* AA on ecru/sand */
+  --accent-mauve-hover: #7e334a;
+  --accent-gold: #8c6b3f;           /* AA on ecru/sand */
+  --accent-gold-light: #e2c59a;     /* AA on espresso plum */
+  --accent-sage: #677d6a;
 
-  --line-subtle: rgba(176, 63, 108, 0.16);
-  --line-strong: rgba(176, 63, 108, 0.36);
-  --line-on-dark: rgba(255, 247, 249, 0.24);
+  --line-subtle: rgba(46, 34, 40, 0.11);
+  --line-strong: rgba(46, 34, 40, 0.26);
+  --line-gold: rgba(140, 107, 63, 0.34);
+  --line-on-dark: rgba(250, 244, 239, 0.18);
 
   /* Typography */
   --font-serif-jp: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
   --font-serif-en: "Cormorant Garamond", "Georgia", serif;
   --font-sans-jp: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
 
-  /* Fluid Type Scale — body never below 16px */
-  --text-xs: 1rem;
-  --text-sm: 1rem;
+  /* Fluid Type Scale — Editorial Contrast */
+  --text-xs: 0.875rem;
+  --text-sm: 0.9375rem;
   --text-base: 1rem;
-  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.2rem);
-  --text-h3: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
-  --text-h2: clamp(1.65rem, 1.3rem + 1.5vw, 2.5rem);
-  --text-h1: clamp(1.9rem, 1.4rem + 1.9vw, 3rem);
+  --text-lead: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-h3: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+  --text-h2: clamp(1.75rem, 1.25rem + 1.85vw, 2.85rem);
+  --text-h1: clamp(1.85rem, 1.25rem + 2.1vw, 3.25rem);
+  --text-display: clamp(3.5rem, 1.8rem + 6.8vw, 8.25rem);
 
-  /* Shape — rounded, soft */
-  --radius-md: 24px;
-  --radius-lg: 40px;
+  /* Shape — Architectural & Refined */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 12px;
 
   /* Layout & Spacing */
-  --container-max: 1200px;
-  --container-narrow: 900px;
-  --gutter: clamp(20px, 4.5vw, 64px);
-  --section-pad-y: clamp(72px, 10vw, 140px);
+  --container-max: 1240px;
+  --container-narrow: 920px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --section-pad-y: clamp(80px, 11vw, 152px);
   --header-height: 76px;
 
   /* Motion */
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 0.3s;
-  --duration-base: 0.7s;
+  --duration-base: 0.75s;
 
   /* Elevation */
-  --shadow-soft: 0 22px 54px rgba(176, 63, 108, 0.16);
+  --shadow-soft: 0 24px 60px rgba(42, 29, 36, 0.08);
+  --shadow-card: 0 14px 36px rgba(42, 29, 36, 0.06);
 
   /* Z-index Scale */
   --z-base: 1;

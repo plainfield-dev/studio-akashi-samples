@@ -22,9 +22,9 @@ body {
   font-family: var(--font-sans-jp);
   font-size: var(--text-base);
   font-weight: 400;
-  line-height: 1.9;
+  line-height: 1.95;
   letter-spacing: 0.05em;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -124,6 +124,7 @@ dd {
 .section {
   padding-block: var(--section-pad-y);
   position: relative;
+  overflow-x: clip;
 }
 
 .section-blush {
@@ -143,20 +144,22 @@ dd {
 .section-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   font-family: var(--font-serif-en);
-  font-size: 1rem;
+  font-size: 0.9375rem;
   font-weight: 500;
-  letter-spacing: 0.26em;
+  font-style: italic;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--accent-gold);
 }
 
 .section-eyebrow::before {
   content: "";
-  width: 28px;
+  width: 34px;
   height: 1px;
   background-color: currentColor;
+  flex-shrink: 0;
 }
 
 .section-dark .section-eyebrow {
@@ -164,17 +167,17 @@ dd {
 }
 
 .section-title {
-  margin-top: 14px;
+  margin-top: 16px;
   font-family: var(--font-serif-jp);
   font-size: var(--text-h2);
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: 0.12em;
+  font-weight: 400;
+  line-height: 1.42;
+  letter-spacing: 0.1em;
 }
 
 .section-lead {
-  margin-top: 22px;
-  max-width: 660px;
+  margin-top: 24px;
+  max-width: 620px;
   font-size: var(--text-lead);
   color: var(--ink-secondary);
 }
@@ -184,7 +187,31 @@ dd {
 }
 
 .section-head {
-  margin-bottom: clamp(36px, 5vw, 64px);
+  position: relative;
+  margin-bottom: clamp(40px, 6vw, 72px);
+}
+
+/* Editorial Background Display Script */
+.display-script {
+  display: block;
+  font-family: var(--font-serif-en);
+  font-size: var(--text-display);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 0.92;
+  letter-spacing: 0.04em;
+  color: rgba(158, 70, 97, 0.075);
+  pointer-events: none;
+  user-select: none;
+}
+
+.section-dark .display-script {
+  color: rgba(226, 197, 154, 0.08);
+}
+
+.font-en {
+  font-family: var(--font-serif-en);
+  letter-spacing: 0.22em;
 }
 
 .u-center {
@@ -206,7 +233,7 @@ dd {
 /* Scroll Reveal — gentle fade-up (only when JS is ready) */
 .js-ready .reveal {
   opacity: 0;
-  transform: translateY(22px);
+  transform: translateY(24px);
   transition:
     opacity var(--duration-base) var(--ease-soft),
     transform var(--duration-base) var(--ease-soft);
