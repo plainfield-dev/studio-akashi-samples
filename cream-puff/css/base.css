@@ -91,6 +91,13 @@ h1, h2, h3, h4, p, figure, dl, dd {
   padding-block: var(--section-pad-y);
 }
 
+#flavors,
+#about,
+#access,
+#hours {
+  scroll-margin-top: var(--header-height);
+}
+
 .section--surface {
   background-color: var(--bg-surface);
 }

@@ -60,11 +60,13 @@
 /* --- 2. Flavor Slider Stage (Centerpiece: Pastel Color Wash + Floating Choux) --- */
 .flavor-stage {
   position: relative;
+  min-height: min(calc(100svh - var(--header-height)), 780px);
+  display: flex;
+  align-items: center;
   background-color: var(--flavor-bg);
   transition: background-color var(--dur-color) var(--ease-editorial);
-  padding: clamp(48px, 7vw, 88px) 0 clamp(52px, 7.5vw, 92px);
+  padding: clamp(20px, 3vw, 36px) 0 clamp(24px, 3.5vw, 40px);
   overflow: hidden;
-  border-top: 1px solid rgba(36, 34, 31, 0.06);
   border-bottom: 1px solid rgba(36, 34, 31, 0.06);
 }
 
@@ -92,26 +94,26 @@
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: clamp(24px, 4vw, 40px);
+  gap: 12px;
+  margin-bottom: clamp(14px, 2.2vw, 24px);
 }
 
 .flavor-stage-kicker {
   font-family: var(--font-en);
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   font-weight: 500;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--flavor-ink);
   transition: color var(--dur-color) var(--ease-editorial);
 }
 
 .flavor-stage-heading {
-  margin-top: 6px;
+  margin-top: 2px;
   font-family: var(--font-serif-jp);
-  font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.85rem);
+  font-size: clamp(1.18rem, 1.05rem + 0.65vw, 1.55rem);
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   color: var(--ink-primary);
 }
 
@@ -254,7 +256,7 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  padding: 12px 0 24px;
+  padding: 4px 0 12px;
   border-radius: var(--radius-lg);
   transition: transform 0.44s var(--ease-spring);
 }
@@ -270,7 +272,7 @@
 
 .choux-img-wrap {
   position: relative;
-  width: min(100%, 380px);
+  width: min(100%, 340px);
   aspect-ratio: 1 / 1;
   display: block;
 }
@@ -346,7 +348,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
+  gap: 10px;
 }
 
 .flavor-meta-row {
@@ -425,7 +427,7 @@
 }
 
 .flavor-actions {
-  margin-top: 8px;
+  margin-top: 6px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -434,11 +436,11 @@
 
 /* Slider Footer Controls: Dots + Swipe Hint */
 .slider-footer {
-  margin-top: clamp(22px, 3.5vw, 34px);
+  margin-top: clamp(14px, 2vw, 24px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
 .slider-dots-row {
@@ -659,6 +661,26 @@
 }
 
 @media (max-width: 768px) {
+  .flavor-stage {
+    min-height: calc(100svh - var(--header-height));
+    padding: 12px 0 16px;
+    align-items: center;
+  }
+  .flavor-stage-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .flavor-stage-kicker {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+  }
+  .flavor-stage-heading {
+    font-size: 1.15rem;
+    margin-top: 2px;
+  }
   .slider-shell {
     grid-template-columns: 1fr;
   }
@@ -667,18 +689,48 @@
   }
   .slider-mobile-arrow {
     display: inline-flex;
+    width: 40px;
+    height: 40px;
   }
   .slider-card {
     grid-template-columns: 1fr;
-    gap: 16px;
-    padding: 4px 0 8px;
+    gap: 8px;
+    padding: 0;
     text-align: center;
   }
+  .choux-visual-btn {
+    padding: 2px 0 4px;
+  }
   .choux-img-wrap {
-    width: min(76vw, 290px);
+    width: min(56vw, 224px);
+  }
+  .choux-shadow {
+    height: 16px;
+    margin-top: -14px;
+  }
+  .choux-tap-badge {
+    margin-top: 6px;
+    padding: 4px 12px;
+    font-size: 0.72rem;
   }
   .flavor-info {
     align-items: center;
+    gap: 6px;
+  }
+  .flavor-num {
+    font-size: 0.74rem;
+    padding: 2px 10px;
+  }
+  .flavor-en {
+    font-size: 0.84rem;
+  }
+  .flavor-name {
+    font-size: 1.38rem;
+    line-height: 1.25;
+  }
+  .flavor-tagline {
+    font-size: 0.9rem;
+    line-height: 1.45;
   }
   .flavor-meta-row,
   .flavor-price-row,
@@ -687,6 +739,22 @@
   }
   .flavor-desc {
     text-align: left;
+    font-size: 0.84rem;
+    line-height: 1.65;
+  }
+  .flavor-price-row {
+    margin-top: 0;
+  }
+  .flavor-price {
+    font-size: 1.42rem;
+  }
+  .flavor-actions {
+    margin-top: 4px;
+  }
+  .flavor-actions .btn {
+    min-height: 42px;
+    padding: 8px 22px;
+    font-size: 0.86rem;
   }
   .flavor-tabs {
     width: 100%;
@@ -695,9 +763,16 @@
     gap: 6px;
   }
   .flavor-tab {
-    min-height: 36px;
-    padding: 5px 12px;
-    font-size: 0.78rem;
+    min-height: 32px;
+    padding: 4px 11px;
+    font-size: 0.76rem;
+  }
+  .slider-footer {
+    margin-top: 10px;
+    gap: 6px;
+  }
+  .slider-hint {
+    font-size: 0.7rem;
   }
   .info-row {
     grid-template-columns: 1fr;

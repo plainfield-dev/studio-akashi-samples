@@ -17,13 +17,8 @@
   <link rel="stylesheet" href="./css/components.css">
   <link rel="stylesheet" href="./css/pages.css">
 </head>
-<body>
+<body id="top">
   <a href="#main-content" class="skip-link">本文へスキップ</a>
-
-  <!-- Fictional Sample Notice -->
-  <div class="sample-banner" role="note">
-    <strong>架空の見本サイト</strong>：本ページは Studio AKASHI による洋菓子店（シュークリーム専門店）のポートフォリオ見本です。実在の店舗ではありません。
-  </div>
 
   <!-- Header -->
   <header class="site-header" data-site-header>
@@ -74,32 +69,13 @@
   </div>
 
   <main id="main-content">
-    <!-- 1. Hero -->
-    <section id="top" class="hero" aria-label="メイン見出し">
-      <div class="container hero-inner">
-        <div>
-          <p class="hero-kicker">Choux à la Crème Atelier — Mugi to Tsuki</p>
-          <h1 class="hero-title">焼きたての香ばしさと、<br>とろける4つの層。</h1>
-        </div>
-        <div class="hero-side">
-          <p class="hero-desc">
-            国産小麦と発酵バターでざっくり焼き上げたクッキーシューに、ご注文をいただいてから濃厚なクリームをたっぷり詰めてお渡しする、小さなシュークリーム専門店です。
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn--primary" href="#flavors">4つの味を選ぶ</a>
-            <a class="btn btn--outline" href="#access">アクセス・営業時間</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Interactive Flavor Slider Stage -->
+    <!-- 1. Interactive Flavor Slider Stage (First View Centerpiece) -->
     <section id="flavors" class="flavor-stage" data-flavor-stage aria-label="4つの定番シュークリーム スライダー">
       <div class="container flavor-stage-inner">
         <div class="flavor-stage-header">
           <div>
             <p class="flavor-stage-kicker">Today's Lineup — 04 Flavors</p>
-            <h2 class="flavor-stage-heading">定番4種のシュークリーム</h2>
+            <h1 class="flavor-stage-heading">定番4種のシュークリーム</h1>
           </div>
 
           <div class="flavor-tabs" role="tablist" aria-label="味を選択">
@@ -135,7 +111,7 @@
                   <span class="flavor-num" data-flavor-num>01 / 04</span>
                   <span class="flavor-en" data-flavor-en>Golden Vanilla Custard</span>
                 </div>
-                <h3 class="flavor-name" data-flavor-name>黄金バニラカスタード</h3>
+                <h2 class="flavor-name" data-flavor-name>黄金バニラカスタード</h2>
                 <p class="flavor-tagline" data-flavor-tagline>濃密卵黄と天然バニラが香る、王道の一品。</p>
                 <p class="flavor-desc" data-flavor-desc>
                   放し飼い卵のコク深いカスタードに、北海道産純生クリームを合わせた2層仕立て。マダガスカル産バニラビーンズの甘い余韻が広がります。
@@ -183,6 +159,30 @@
           </div>
 
           <p class="slider-hint">左右スワイプ・矢印ボタン・キーボードの ← / → で味を切り替えられます</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fictional Sample Notice -->
+    <div class="sample-banner" role="note">
+      <strong>架空の見本サイト</strong>：本ページは Studio AKASHI による洋菓子店（シュークリーム専門店）のポートフォリオ見本です。実在の店舗ではありません。
+    </div>
+
+    <!-- 2. Shop Intro (Hero) -->
+    <section class="hero" aria-label="お店の紹介">
+      <div class="container hero-inner">
+        <div>
+          <p class="hero-kicker">Choux à la Crème Atelier — Mugi to Tsuki</p>
+          <h2 class="hero-title">焼きたての香ばしさと、<br>とろける4つの層。</h2>
+        </div>
+        <div class="hero-side">
+          <p class="hero-desc">
+            国産小麦と発酵バターでざっくり焼き上げたクッキーシューに、ご注文をいただいてから濃厚なクリームをたっぷり詰めてお渡しする、小さなシュークリーム専門店です。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#flavors">4つの味を選ぶ</a>
+            <a class="btn btn--outline" href="#access">アクセス・営業時間</a>
+          </div>
         </div>
       </div>
     </section>
